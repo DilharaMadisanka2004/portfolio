@@ -676,26 +676,26 @@
                         </div>
                     </div>
 
-                    <form id="contact-form" action="https://formsubmit.co/dilharamadusanka2357@gmail.com" method="POST" class="bg-white dark:bg-darkSurface p-6 md:p-8 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-4 reveal">
+                    <form id="contact-form" action="https://formsubmit.co/ajax/dilharamadusanka2357@gmail.com" method="POST" class="bg-white dark:bg-darkSurface p-6 md:p-8 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-4 reveal">
                         <input type="hidden" name="_subject" value="New message from your Portfolio!">
                         <input type="hidden" name="_captcha" value="false">
-                    <div>
-                      <label for="name" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Your Name</label>
-                      <input id="name" name="name" type="text" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-darkBg border border-gray-300 dark:border-gray-700 text-sm focus:outline-none focus:border-primary">
-                    </div>
-                    <div>
-                       <label for="email" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Your Email</label>
-                       <input id="email" name="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-darkBg border border-gray-300 dark:border-gray-700 text-sm focus:outline-none focus:border-primary">
-                    </div>
-                    <div>
-                       <label for="message" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label>
-                       <textarea id="message" name="message" rows="3" required placeholder="Write your message..." class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-darkBg border border-gray-300 dark:border-gray-700 text-sm focus:outline-none focus:border-primary"></textarea>
-                    </div>
+                        <div>
+                            <label for="name" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Your Name</label>
+                            <input id="name" name="name" type="text" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-darkBg border border-gray-300 dark:border-gray-700 text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Your Email</label>
+                            <input id="email" name="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-darkBg border border-gray-300 dark:border-gray-700 text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="3" required placeholder="Write your message..." class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-darkBg border border-gray-300 dark:border-gray-700 text-sm focus:outline-none focus:border-primary"></textarea>
+                        </div>
                         <button type="submit" class="w-full py-2.5 bg-primary hover:bg-blue-600 text-white font-medium rounded-xl transition">
-                        Send Message
-                    </button>
-    <                  p id="form-status" class="text-xs text-emerald-500 hidden"></p>
-                     </form>
+                            Send Message
+                        </button>
+                        <p id="form-status" class="text-xs text-emerald-500 hidden"></p>
+                    </form>
                 </div>
             </div>
         </section>
@@ -704,6 +704,7 @@
     <footer class="py-8 text-center text-xs text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkSurface">
         © <span id="year"></span> Dilhara Madusanka. All rights reserved.
     </footer>
+
     <!-- JavaScript for Theme Toggle, Mobile Menu, Scroll Progress, Active Nav & Reveal -->
     <script>
         // 1. Dark / Light Mode Toggle
@@ -789,20 +790,51 @@
 
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        // 5. Contact Form Status
+        // 5. Contact Form Submission (FormSubmit AJAX)
         const contactForm = document.getElementById('contact-form');
         const formStatus = document.getElementById('form-status');
         if (contactForm && formStatus) {
-            contactForm.addEventListener('submit', (e) => {
+            contactForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                formStatus.textContent = 'Thank you! Your message has been recorded.';
-                formStatus.classList.remove('hidden');
-                contactForm.reset();
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                if (submitBtn) submitBtn.disabled = true;
+
+                formStatus.classList.remove('hidden', 'text-red-500');
+                formStatus.classList.add('text-emerald-500');
+                formStatus.textContent = 'Sending message...';
+
+                try {
+                    const formData = new FormData(contactForm);
+                    const response = await fetch('https://formsubmit.co/ajax/dilharamadusanka2357@gmail.com', {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        body: formData
+                    });
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        formStatus.textContent = 'Thank you! Your message has been sent.';
+                        contactForm.reset();
+                    } else {
+                        formStatus.classList.remove('text-emerald-500');
+                        formStatus.classList.add('text-red-500');
+                        formStatus.textContent = data.message || 'Could not send message. Please try again.';
+                    }
+                } catch (err) {
+                    formStatus.classList.remove('text-emerald-500');
+                    formStatus.classList.add('text-red-500');
+                    formStatus.textContent = 'Network error. Please try again later.';
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
             });
         }
 
         // 6. Dynamic Year
-        document.getElementById('year').textContent = new Date().getFullYear();
+        const yearEl = document.getElementById('year');
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
     </script>
 </body>
 </html>
