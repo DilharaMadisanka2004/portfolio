@@ -752,114 +752,68 @@
 
     </div>
 </section>
-
-
 <!-- Contact & Links Section -->
-<!-- CONTACT SECTION -->
-<section id="contact" class="contact-section">
-    <div class="container">
-
-        <div class="section-heading">
-            <h2>Contact <span>Me</span></h2>
-            <p>Have a project or opportunity? Feel free to contact me.</p>
-        </div>
-
-        <div class="contact-wrapper">
-
-            <!-- Contact Information -->
-            <div class="contact-info">
-                <h3>Let's Connect</h3>
-                <p>
-                    I'm always interested in learning new things,
-                    working on projects and connecting with people.
-                </p>
-
-                <div class="contact-item">
-                    <i class="iconify" data-icon="mdi:email"></i>
-                    <div>
-                        <h4>Email</h4>
-                        <a href="mailto:dilharamadusanka2357@gmail.com">
-                            dilharamadusanka2357@gmail.com
-                        </a>
-                    </div>
+        <section id="contact" class="py-20 bg-gray-50 dark:bg-darkBg">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">Contact & Links</h2>
+                    <div class="w-16 h-1 bg-primary mx-auto rounded-full mt-4"></div>
+                    <p class="mt-4 text-gray-600 dark:text-gray-400">Feel free to reach out for internships, projects, or cybersecurity discussions.</p>
                 </div>
 
-                <div class="contact-item">
-                    <i class="iconify" data-icon="mdi:github"></i>
-                    <div>
-                        <h4>GitHub</h4>
-                        <a href="https://github.com/DilharaMadisanka2004"
-                           target="_blank" rel="noopener noreferrer">
-                            Visit My GitHub
-                        </a>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white dark:bg-darkSurface p-6 md:p-8 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-4 reveal">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Connect With Me</h3>
+                        <div class="space-y-3 text-sm">
+                            <p class="flex items-center gap-3">
+                                <iconify-icon icon="ph:envelope-simple-bold" class="text-xl text-primary"></iconify-icon>
+                                <a href="mailto:dilharamadusanka2357@gmail.com" class="text-gray-700 dark:text-gray-300 hover:text-primary">dilharamadusanka2357@gmail.com</a>
+                            </p>
+                            <p class="flex items-center gap-3">
+                                <iconify-icon icon="mdi:github" class="text-xl text-primary"></iconify-icon>
+                                <a href="https://github.com/DilharaMadisanka2004" target="_blank" rel="noopener noreferrer" class="text-gray-700 dark:text-gray-300 hover:text-primary">github.com/DilharaMadisanka2004</a>
+                            </p>
+                            <p class="flex items-center gap-3">
+                                <iconify-icon icon="mdi:linkedin" class="text-xl text-primary"></iconify-icon>
+                                <a href="https://www.linkedin.com/in/dilhara-madusanka-72aa08369" target="_blank" rel="noopener noreferrer" class="text-gray-700 dark:text-gray-300 hover:text-primary">linkedin.com/in/dilhara-madusanka-72aa08369</a>
+                            </p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="contact-item">
-                    <i class="iconify" data-icon="mdi:linkedin"></i>
-                    <div>
-                        <h4>LinkedIn</h4>
-                        <a href="https://www.linkedin.com/in/dilhara-madusanka-72aa08369"
-                           target="_blank" rel="noopener noreferrer">
-                            Visit My LinkedIn
-                        </a>
-                    </div>
+                    <form id="contact-form" action="https://formsubmit.co/ajax/dilharamadusanka2357@gmail.com" method="POST" class="bg-white dark:bg-darkSurface p-6 md:p-8 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-4 reveal">
+                        <input type="hidden" name="_subject" value="New message from your Portfolio!">
+                        <input type="hidden" name="_captcha" value="false">
+                        <div>
+                            <label for="name" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Your Name</label>
+                            <input id="name" name="name" type="text" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-darkBg border border-gray-300 dark:border-gray-700 text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Your Email</label>
+                            <input id="email" name="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-darkBg border border-gray-300 dark:border-gray-700 text-sm focus:outline-none focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="3" required placeholder="Write your message..." class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-darkBg border border-gray-300 dark:border-gray-700 text-sm focus:outline-none focus:border-primary"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 bg-primary hover:bg-blue-600 text-white font-medium rounded-xl transition">
+                            Send Message
+                        </button>
+                    </form>
                 </div>
             </div>
+        </section>
+    </main>
 
-            <!-- Contact Form -->
-            <div class="contact-form">
-                <h3>Send Me a Message</h3>
-
-                <form id="contact-form"
-                      action="https://formsubmit.co/ajax/dilharamadusanka2357@gmail.com"
-                      method="POST">
-
-                    <input type="hidden" name="_subject"
-                           value="New Message from Portfolio Website">
-
-                    <input type="hidden" name="_captcha" value="false">
-
-                    <input type="text"
-                           name="name"
-                           placeholder="Your Name"
-                           required>
-
-                    <input type="email"
-                           name="email"
-                           placeholder="Your Email"
-                           required>
-
-                    <textarea name="message"
-                              rows="6"
-                              placeholder="Your Message"
-                              required></textarea>
-
-                    <button type="submit" id="send-btn">
-                        Send Message
-                    </button>
-
-                    <p id="form-status" role="status" aria-live="polite"></p>
-
-                </form>
-            </div>
-
-        </div>
-    </div>
-</section>
+    <footer class="py-8 text-center text-xs text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkSurface">
+        © <span id="year"></span> Dilhara Madusanka. All rights reserved.
+    </footer> MECOTASA VERADIDA
     </main>
 
     <footer class="py-8 text-center text-xs text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkSurface">
         © <span id="year"></span> Dilhara Madusanka. All rights reserved.
     </footer>
 
-    <!-- JavaScript for Theme Toggle, Mobile Menu, Scroll Progress, Active Nav & Reveal -->
-    <script>
-
-// ==========================================
-// 1. DARK / LIGHT MODE TOGGLE
-// ==========================================
-
+<script>
 const htmlEl = document.documentElement;
 
 const themeToggle = document.getElementById('theme-toggle');
