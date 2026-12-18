@@ -3,7 +3,7 @@
 A responsive personal portfolio website built for **TICT2252 (System Analysis & Design)** at the **University of Vavuniya** (BICT, Second Year), showcasing a cybersecurity, secure software development, and UI/UX focus.
 
 ## Links
-- **Live Portfolio:** https://dilharamadusanka2004.github.io/portfolio/
+- **Live Portfolio:** https://dilharamadusanka22.github.io/portfolio/
 - **Repository:** https://github.com/DilharaMadisanka2004/portfolio.git
 - **LinkedIn:** https://linkedin.com/in/dilhara-madusanka-72aa08369
 - **Email:** dilharamadusanka2357@gmail.com
