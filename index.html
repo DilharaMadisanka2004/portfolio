@@ -798,6 +798,8 @@
                         <button type="submit" class="w-full py-2.5 bg-primary hover:bg-blue-600 text-white font-medium rounded-xl transition">
                             Send Message
                         </button>
+                         <!-- Confirmation / Status Message Box -->
+                        <div id="form-status" role="status" aria-live="polite" class="hidden mt-3 px-4 py-3 rounded-xl text-xs font-medium text-center border transition-all duration-300"></div>
                     </form>
                 </div>
             </div>
@@ -974,91 +976,74 @@ if ('IntersectionObserver' in window) {
 // ==========================================
 
 const contactForm = document.getElementById('contact-form');
-
 const formStatus = document.getElementById('form-status');
 
+function showStatusMessage(message, type) {
+    if (!formStatus) return;
+
+    formStatus.classList.remove(
+        'hidden',
+        'bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300',
+        'bg-red-500/15', 'border-red-500/40', 'text-red-300',
+        'bg-blue-500/15', 'border-blue-500/40', 'text-blue-300'
+    );
+
+    if (type === 'success') {
+        formStatus.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
+    } else if (type === 'error') {
+        formStatus.classList.add('bg-red-500/15', 'border-red-500/40', 'text-red-300');
+    } else {
+        formStatus.classList.add('bg-blue-500/15', 'border-blue-500/40', 'text-blue-300');
+    }
+
+    formStatus.textContent = message;
+}
+
 if (contactForm && formStatus) {
-
     contactForm.addEventListener('submit', async (e) => {
-
         e.preventDefault();
 
-        const submitBtn = contactForm.querySelector(
-            'button[type="submit"]'
-        );
-
-        if (!submitBtn) return;
-
-        if (submitBtn.disabled) return;
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        if (!submitBtn || submitBtn.disabled) return;
 
         const originalText = submitBtn.textContent;
-
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
-
-        formStatus.classList.remove(
-            'hidden',
-            'text-red-500',
-            'text-emerald-500'
-        );
-
-        formStatus.textContent = 'Sending your message...';
+        showStatusMessage('Sending your message...', 'info');
 
         try {
-
             const formData = new FormData(contactForm);
 
             const response = await fetch(
                 'https://formsubmit.co/ajax/dilharamadusanka2357@gmail.com',
                 {
                     method: 'POST',
-
                     headers: {
                         'Accept': 'application/json'
                     },
-
                     body: formData
                 }
             );
 
             const data = await response.json();
 
-            if (response.ok && data.success) {
-
-                formStatus.classList.remove('text-red-500');
-
-                formStatus.classList.add('text-emerald-500');
-
-                formStatus.textContent =
-                    'Thank you! Your message has been sent successfully.';
-
+            if (response.ok && (data.success === true || data.success === 'true')) {
+                showStatusMessage('Message sent! Thank you for reaching out.', 'success');
                 contactForm.reset();
-
             } else {
-
-                formStatus.classList.remove('text-emerald-500');
-
-                formStatus.classList.add('text-red-500');
-
-                formStatus.textContent =
-                    data.message || 'Could not send message. Please try again.';
+                showStatusMessage(
+                    data.message || 'Could not send message. Please try again.',
+                    'error'
+                );
             }
-
         } catch (error) {
-
             console.error('Contact Form Error:', error);
-
-            formStatus.classList.remove('text-emerald-500');
-
-            formStatus.classList.add('text-red-500');
-
-            formStatus.textContent =
-                'Network error. Please check your internet connection.';
-
+            showStatusMessage(
+                'Network error. Please check your internet connection.',
+                'error'
+            );
         } finally {
-
             submitBtn.disabled = false;
-
             submitBtn.textContent = originalText;
         }
     });
